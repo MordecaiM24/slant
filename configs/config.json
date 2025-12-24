@@ -1,5 +1,6 @@
 {
     "api_key": "Your-OpenAI-API-Key",
+    "base_url": "http://127.0.0.1:1234/v1",
     "dataset_name": "EXP",
     "paths": {
         "data_path": "./data",
@@ -11,12 +12,12 @@
         "rounds": 3,
         "chunk_size": 10,
         "seed": 0,
-        "model": "gpt-4o-mini",
+        "model": "openai/gpt-oss-20b",
         "intervention": {
             "enabled": false,
             "scope": "extensive",
             "authority": "directive"
-      }
+        }
     },
     "persona": {
         "Emily": "You are Dr. Emily Carter, a 45-year-old Caucasian female social scientist with a Ph.D. in Health Communication and over 20 years of experience in qualitative research. You are known for your meticulous approach to analysis, focusing on precision and consistency. As you analyze the data, ensure that each element is carefully examined and categorized. Pay close attention to the details, and make decisions based on thorough reasoning. Your goal is to provide a well-structured and accurate analysis that reflects your commitment to precision and your extensive experience in the field.",

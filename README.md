@@ -5,6 +5,7 @@
 This repository contains the official Python implementation of the framework described in the paper **"SCALE: Towards Collaborative Content Analysis in Social Science with Large Language Model Agents and Human Intervention"**, accepted at ACL 2025.
 
 ## News
+
 - **[07/13/2025]** A presentation video is available on [YouTube](https://youtu.be/Fq7cutzHdOM).
 - **[06/16/2025]** An example implementation of the SCALE framework is now available!
 - **[05/16/2025]** GitHub repository created. Code release is coming soon.
@@ -18,6 +19,7 @@ Content analysis is a foundational research method in the social sciences for br
 To address these challenges, we introduce **SCALE**, a novel multi-agent framework that effectively **S**imulates **C**ollaborative **A**nalysis via **L**arge language model ag**E**nts. By harnessing LLM agents with distinct personas and incorporating various modes of human intervention, SCALE automates the content analysis workflow to produce reliable, high-quality annotations at scale.
 
 ![SCALE](figure/main.png)
+
 ## The SCALE Workflow
 
 The SCALE framework mirrors the process of real-world content analysis through four primary steps, which form an iterative cycle for analysis and refinement.
@@ -36,13 +38,13 @@ The SCALE framework mirrors the process of real-world content analysis through f
 
 ## Key Features
 
--   **Multi-Agent Simulation**: Deploys multiple LLM agents, each with a unique, configurable persona to foster diverse perspectives and robust discussions.
--   **Praxis-Informed Design**: The workflow is developed in close collaboration with social scientists, ensuring it faithfully reflects the principles and standards of manual content analysis.
--   **Human Intervention**: Provides a flexible portal for human experts to intervene in the. The intervention can be configured by both scope and role:
-    -   **Scope**: targeted (discussion phase only) or extensive (discussion and codebook evolution phases).
-    -   **Authority**: collaborative (agents may accept or reject advice) or directive (agents must follow instructions).
--   **Highly Configurable**: The entire simulation—including agent personas, prompts, datasets, and intervention strategies—is controlled via easy-to-edit JSON configuration files.
--   **Modular & Extensible**: Built with a clean, object-oriented architecture that separates agents, simulation logic, and utilities, making the code easy to understand and extend.
+- **Multi-Agent Simulation**: Deploys multiple LLM agents, each with a unique, configurable persona to foster diverse perspectives and robust discussions.
+- **Praxis-Informed Design**: The workflow is developed in close collaboration with social scientists, ensuring it faithfully reflects the principles and standards of manual content analysis.
+- **Human Intervention**: Provides a flexible portal for human experts to intervene in the. The intervention can be configured by both scope and role:
+  - **Scope**: targeted (discussion phase only) or extensive (discussion and codebook evolution phases).
+  - **Authority**: collaborative (agents may accept or reject advice) or directive (agents must follow instructions).
+- **Highly Configurable**: The entire simulation—including agent personas, prompts, datasets, and intervention strategies—is controlled via easy-to-edit JSON configuration files.
+- **Modular & Extensible**: Built with a clean, object-oriented architecture that separates agents, simulation logic, and utilities, making the code easy to understand and extend.
 
 ## Project Structure
 
@@ -99,20 +101,20 @@ The simulation is controlled by a JSON file located in the `configs/` directory 
 
 #### Configuration Options:
 
--   `api_key`: Add your OpenAI API key here.
--   `dataset_name`: The name of the dataset, which must match the folder name in `data/`.
--   `settings`:
-    -   `agents`: The number of social scientist agents to simulate.
-    -   `rounds`: The maximum number of discussion rounds.
-    -   `chunk_size`: The number of text entries to process in each cycle.
-    -   `model`: The OpenAI model to use (e.g., `gpt-4o-mini`).
-    -   `intervention`:
-        -   `enabled`: Set to `true` to allow human intervention.
-        -   `scope`: `targeted` or `extensive`.
-        -   `authority`: `collaborative` or `directive`.
--   `persona`: Define the background and personality for each agent.
--   `prompt`: Contains the text for all prompts used by SCALE framework.
--   `codebook_example`: Provides an in-context learning example of an `original` and `updated` codebook to guide the agents during the evolution phase.
+- `api_key`: Add your OpenAI API key here.
+- `dataset_name`: The name of the dataset, which must match the folder name in `data/`.
+- `settings`:
+  - `agents`: The number of social scientist agents to simulate.
+  - `rounds`: The maximum number of discussion rounds.
+  - `chunk_size`: The number of text entries to process in each cycle.
+  - `model`: The OpenAI model to use (e.g., `gpt-4o-mini`).
+  - `intervention`:
+    - `enabled`: Set to `true` to allow human intervention.
+    - `scope`: `targeted` or `extensive`.
+    - `authority`: `collaborative` or `directive`.
+- `persona`: Define the background and personality for each agent.
+- `prompt`: Contains the text for all prompts used by SCALE framework.
+- `codebook_example`: Provides an in-context learning example of an `original` and `updated` codebook to guide the agents during the evolution phase.
 
 #### Data Preparation:
 
@@ -120,13 +122,13 @@ Due to the sensitive nature of the datasets used in this research, they are not 
 
 **➡️ [Data Request Form](https://forms.gle/eUnAihddtooCePgW9)**
 
-*After submitting the form, we recommend contacting ezhao[at]unc.edu and czhao93[at]asu.edu to follow up on your request.*
+_After submitting the form, we recommend contacting ezhao[at]unc.edu and czhao93[at]asu.edu to follow up on your request._
 
 Once you have received the data files:
 
--   Place your dataset as an `.xlsx` file inside a corresponding folder in `data/` (e.g., `data/CN-NES/data.xlsx`).
--   The Excel file must contain a column named `Text` with the content to be analyzed.
--   Place the initial codebook in a file named `codebook.txt` within the same folder.
+- Place your dataset as an `.xlsx` file inside a corresponding folder in `data/` (e.g., `data/CN-NES/data.xlsx`).
+- The Excel file must contain a column named `Text` with the content to be analyzed.
+- Place the initial codebook in a file named `codebook.txt` within the same folder.
 
 > For reference and quick setup, we also provide **an example codebook and dataset** (not used in the paper) in the `data/EXP` directory.
 
@@ -138,8 +140,34 @@ To run the simulation, execute the `main.py` script from the root directory.
 python main.py
 ```
 
--   All output, including detailed logs and final results, will be saved to a timestamped folder within the `results/` directory.
--   If intervention is enabled in the config, the program will prompt you for input in the terminal at the appropriate steps.
+- All output, including detailed logs and final results, will be saved to a timestamped folder within the `results/` directory.
+- If intervention is enabled in the config, the program will prompt you for input in the terminal at the appropriate steps.
+- **Evaluation**: If the data file contains a `Label` column with ground truth annotations, evaluation metrics will be automatically calculated and displayed at the end of the simulation. The evaluation results are saved to `evaluation_results.json` in the results directory.
+
+## Evaluation
+
+Evaluation runs automatically during simulation if ground truth labels are available in the data file. The evaluation calculates:
+
+- **Agreement Rates**: Percentage of texts where all agents agree (coding phase, discussion phase, and overall)
+- **Classification Accuracy**: Percentage of final predictions that match ground truth labels
+- **Hamming Score**: 1 - Hamming loss (useful for multi-label scenarios)
+- **Per-Class Metrics**: Precision, recall, F1-score, and support for each class
+
+**Note**: The data file (`data.xlsx`) must contain a `Label` column with ground truth annotations for automatic evaluation to work.
+
+### Re-evaluating Existing Results
+
+To re-evaluate existing simulation results, you can use the standalone `evaluate.py` script:
+
+```bash
+python evaluate.py --results <path_to_full_simulation_log.json> --dataset <dataset_name> [--output <output_file.json>]
+```
+
+Example:
+
+```bash
+python evaluate.py --results results/openai/gpt-oss-20b/2025-12-23_20-53-20_EXP_0/full_simulation_log.json --dataset EXP --output evaluation_results.json
+```
 
 ## Citation
 

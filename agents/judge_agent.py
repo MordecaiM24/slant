@@ -1,27 +1,33 @@
-from .base_agent import BaseAgent
 from typing import List
+from utils.types import CodingResponse, ReviewResponse
 
-class JudgeAgent(BaseAgent):
-    """An agent that judges whether other agents are in agreement."""
-    def __init__(self, api_key: str, model: str, prompt_template: str):
-        super().__init__(api_key, model, prompt_template)
 
-    def check_agreement(self, agent_responses: List[str]) -> bool:
+class JudgeAgent:
+    """Deterministic agent that judges whether other agents are in agreement."""
+    
+    def check_agreement(self, agent_responses: List[CodingResponse]) -> bool:
         """
         Compares agent responses and judges if they are the same.
         Returns True for agreement, False for disagreement.
+        
+        This is now deterministic - compares the 'code' field directly.
         """
-        self.reset_context()
+        if not agent_responses:
+            return True
         
-        check_prompt = "Here are the answer from other social scientists:\n\n"
-        for i, response in enumerate(agent_responses):
-            check_prompt += f"Agent {i+1} response:\n{response}\n\n"
+        # Extract codes from all responses
+        codes = [response['code'] for response in agent_responses]
         
-        self.add_user_message(check_prompt)
+        # Check if all codes are the same
+        return len(set(codes)) == 1
+    
+    def check_codebook_agreement(self, review_responses: List[ReviewResponse]) -> bool:
+        """
+        Checks if agents agree on a codebook proposal.
+        Returns True if all agents agree, False otherwise.
+        """
+        if not review_responses:
+            return True
         
-        judgement = self._generate_answer()
-        self.add_assistant_message(judgement)
-        
-        self.reset_context() # Reset after each judgment
-        
-        return "same" in judgement.lower() and "different" not in judgement.lower()
+        # Check if all agents agree
+        return all(response['agrees'] for response in review_responses)
